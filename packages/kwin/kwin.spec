@@ -1,6 +1,6 @@
 Name:    kwin
 Version: 6.8.4
-Release: 3%{?dist}.aurora9
+Release: 3%{?dist}.aurora10
 Summary: KDE Window manager
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
@@ -45,6 +45,8 @@ Patch9: 0009-hdr-not-offered.patch
 Patch10: 0010-edid-standard-primaries.patch
 # Survive shader compilation failure after a GPU reset instead of dereferencing null
 Patch11: 0011-opengl-guard-null-shader-after-reset.patch
+# HDR on built-in panels: white where the driver says it is, backlight as brightness control
+Patch12: 0012-pq-reference-white.patch
 
 
 # Base
@@ -325,9 +327,16 @@ sed -i \
 
 
 %changelog
+* Sat Dec 26 2026 JamesLinYJ <110664404+JamesLinYJ@users.noreply.github.com> - 6.8.4-3.aurora10
+- Carry the panel reference-white patch after the shader reset guard
+
 * Fri Dec 25 2026 DjDeveloperr <43033058+DjDeveloperr@users.noreply.github.com> - 6.8.4-3.aurora9
 - Guard null ShaderBinder results after a GPU graphics reset so KWin recovers
   instead of crashing on shadow-buffer and blit shader compilation failures
+
+* Thu Dec 24 2026 Ryan Murray <ryan@aurorasilicon.org> - 6.8.4-3.aurora9
+- HDR on built-in panels: put white where the driver says it is instead of up to
+  five times too bright, and keep the brightness keys on the backlight
 
 * Thu Dec 24 2026 DjDeveloperr <43033058+DjDeveloperr@users.noreply.github.com> - 6.8.4-3.aurora8
 - Show fullscreen windows without compositing on sRGB panels that use the
